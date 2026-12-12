@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHSTORE UZ — Katta Katalogli Onlayn Do'kon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">⚡ TECHSTORE<span>UZ</span></a>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" data-i18n-placeholder="search_placeholder" placeholder="Model, brend yoki xususiyat bo'yicha qidirish...">
+      </div>
+
+      <div class="header-actions">
+        <select id="lang-select" class="lang-select" aria-label="Language">
+          <option value="uz">O'ZB</option>
+          <option value="ru">РУС</option>
+          <option value="en">ENG</option>
+        </select>
+        <button id="theme-toggle" class="icon-btn" title="Dark / Light Mode">🌓</button>
+        <button class="icon-btn" onclick="openDrawer('wish-drawer')">
+          ♥ <span id="wish-badge" class="badge accent">0</span>
+        </button>
+        <button class="icon-btn" onclick="openDrawer('cart-drawer')">
+          🛒 <span id="cart-badge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag" data-i18n="hero_badge">⚡ 150+ Original Texnika Katalogi • O'zbekiston bo'ylab yetkazib berish</span>
+      <h1 data-i18n="hero_title">Zamonaviy Gadjetlar va Texnika Onlayn Do'koni</h1>
+      <p data-i18n="hero_sub">Eng so'nggi smartfonlar, kuchli noutbuklar, smart soatlar va original aksessuarlar — tezkor filtr, qulay savat va kafolatlangan buyurtma tizimi.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Category Pills -->
+    <div class="cat-bar">
+      <button class="cat-pill active" data-cat="all" data-i18n="cat_all">Barchasi</button>
+      <button class="cat-pill" data-cat="phones" data-i18n="cat_phones">Smartfonlar</button>
+      <button class="cat-pill" data-cat="laptops" data-i18n="cat_laptops">Noutbuklar</button>
+      <button class="cat-pill" data-cat="watches" data-i18n="cat_watches">Smart soatlar</button>
+      <button class="cat-pill" data-cat="audio" data-i18n="cat_audio">Quloqchin va Audio</button>
+      <button class="cat-pill" data-cat="tablets" data-i18n="cat_tablets">Planshetlar</button>
+      <button class="cat-pill" data-cat="accessories" data-i18n="cat_accessories">Aksessuarlar</button>
+    </div>
+
+    <div class="store-layout">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar">
+        <div class="filter-group">
+          <h4>Brendlar</h4>
+          <div id="brand-filters" class="brand-list"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4 data-i18n="max_price">Maksimal narx:</h4>
+          <input type="range" id="price-range" class="range-input" min="1000000" max="45000000" step="500000" value="45000000">
+          <div id="price-value" class="price-display">45 000 000 so'm</div>
+        </div>
+
+        <div class="filter-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="stock-checkbox">
+            <span data-i18n="in_stock_only">Faqat sotuvda borlari</span>
+          </label>
+        </div>
+
+        <button id="reset-filters-btn" class="btn-outline" data-i18n="reset_filters">Filtrlarni tozalash</button>
+      </aside>
+
+      <!-- Catalog Area -->
+      <section>
+        <div class="toolbar">
+          <strong id="results-count">0 ta mahsulot topildi</strong>
+          <select id="sort-select" class="sort-select">
+            <option value="popular" data-i18n="sort_popular">Ommabop bo'yicha</option>
+            <option value="price_asc" data-i18n="sort_price_asc">Arzonroq oldin</option>
+            <option value="price_desc" data-i18n="sort_price_desc">Qimmatroq oldin</option>
+          </select>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+
+        <div class="load-more-wrap">
+          <button id="load-more-btn" class="btn-primary" style="padding: 12px 28px;" data-i18n="load_more">Yana mahsulotlarni yuklash</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3 data-i18n="cart_title">Savat</h3>
+        <button class="qty-btn" onclick="closeDrawer('cart-drawer')">✕</button>
+      </div>
+      <div id="cart-items" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:800;">
+          <span data-i18n="total_label">Jami to'lov:</span>
+          <span id="cart-total">0 so'm</span>
+        </div>
+        <button id="open-checkout-btn" class="btn-primary" style="width:100%; padding:13px;" onclick="openCheckout()" data-i18n="checkout_btn">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wish-drawer" class="drawer-backdrop">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3 data-i18n="wishlist_title">Saralanganlar</h3>
+        <button class="qty-btn" onclick="closeDrawer('wish-drawer')">✕</button>
+      </div>
+      <div id="wish-items" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 data-i18n="order_title">Buyurtmani rasmiylashtirish</h3>
+        <button class="qty-btn" onclick="closeCheckout()">✕</button>
+      </div>
+      <p id="checkout-summary" style="margin-top:8px; font-weight:700; color:var(--primary);"></p>
+
+      <form id="order-form" class="order-form" onsubmit="submitOrder(event)">
+        <input type="text" id="cust-name" data-i18n-placeholder="order_name" placeholder="Ism va familiyangiz" required>
+        <input type="tel" id="cust-phone" data-i18n-placeholder="order_phone" placeholder="Telefon raqamingiz (+998...)" required>
+        <select id="cust-region" required>
+          <option value="Toshkent shahri">Toshkent shahri</option>
+          <option value="Toshkent viloyati">Toshkent viloyati</option>
+          <option value="Samarqand">Samarqand</option>
+          <option value="Buxoro">Buxoro</option>
+          <option value="Farg'ona">Farg'ona</option>
+          <option value="Andijon">Andijon</option>
+          <option value="Namangan">Namangan</option>
+          <option value="Xorazm">Xorazm</option>
+          <option value="Qashqadaryo">Qashqadaryo</option>
+          <option value="Surxondaryo">Surxondaryo</option>
+          <option value="Navoiy">Navoiy</option>
+          <option value="Jizzax">Jizzax</option>
+          <option value="Sirdaryo">Sirdaryo</option>
+          <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+        </select>
+        <input type="text" id="cust-address" data-i18n-placeholder="order_address" placeholder="To'liq yetkazib berish manzili" required>
+        <textarea id="cust-note" rows="2" data-i18n-placeholder="order_note" placeholder="Qo'shimcha izoh (ixtiyoriy)"></textarea>
+        <button type="submit" class="btn-primary" style="padding:13px;" data-i18n="confirm_order">Buyurtmani tasdiqlash</button>
+      </form>
+
+      <div id="order-success" class="order-success"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 TECHSTORE UZ — Barcha huquqlar himoyalangan • BY MUHAMMADAMIN</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
